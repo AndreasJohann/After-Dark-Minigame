@@ -8,19 +8,17 @@
 </head>
 <body>
   <main>
-    <!-- TODO CSS: Create the desk, rainy city window and other original artwork. -->
-    <div id="desk-scene">
+    <!-- TODO CSS: Create the desk, rainy city window etc. // the background artwork. -->
+    <div id="startScreen">
       <h1>After Dark</h1>
-
-      <!-- The monitor stays in place. Its content changes between the three screens. -->
       <!-- TODO CSS: Draw the monitor frame and place the title below it. -->
       <!-- TODO CSS/JS later: Add a zoom from the desk into the monitor. -->
       <div id="monitor-frame">
 
         <!-- Screen 1: shown when the page loads. -->
         <section id="game-intro">
-          <h2>Three walls. One night.</h2>
-          <p>Make your mark without getting caught.</p>
+          <h2>After dark it's time to bring some colour to the city</h2>
+          <p>Paint the three walls, without getting cought</p>
           <button id="start-button">Start game</button>
         </section>
 
@@ -50,11 +48,11 @@
           </div>
         </section>
 
-        <!-- Screen 3: use the same monitor for a win or a loss. Hidden at first. -->
+        <!-- Screen 3: use the same monitor as a fram for a win or a loss screen. Hidden at first. -->
         <section id="game-end">
-          <!-- TODO JS: Show a different title and message for success or "Busted". -->
-          <h2 id="end-title">Round over</h2>
-          <p id="end-message">Your result will appear here.</p>
+          <!-- TODO JS: Show a different title and message for success "Fuck the Police" or loss "You got busted". -->
+         <!-- <h2 id="end-title">Round over</h2>
+          <p id="end-message">Your result will appear here.</p> -->
           <button id="restart-button">Try again</button>
           <button id="back-button">Back to Start</button>
           <p>Press R to restart.</p>
