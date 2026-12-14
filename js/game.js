@@ -1,6 +1,7 @@
 class Game {
   constructor() {
-    this.startScreen = document.getElementById("game-intro");
+    this.introScreen = document.getElementById("game-intro");
+    // #startScreen is the outer desk scene; it stays visible while monitor screens change.
     this.gameContainer = document.getElementById("game-container");
     this.gameScreen = document.getElementById("game-screen");
     this.gameEndScreen = document.getElementById("game-end");
@@ -13,7 +14,7 @@ class Game {
   }
 
   start() {
-    this.startScreen.style.display = "none";
+    this.introScreen.style.display = "none";
     this.gameContainer.style.display = "block";
     this.gameEndScreen.style.display = "none";
 
