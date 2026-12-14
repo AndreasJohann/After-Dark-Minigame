@@ -15,7 +15,3 @@ restartButton.addEventListener("click", function () {
 window.addEventListener("keydown", function (event) {
   // TODO: Set movement direction or start spraying based on event.key.
 });
-
-window.addEventListener("keyup", function (event) {
-  // TODO: Stop movement or spraying when a key is released.
-});
