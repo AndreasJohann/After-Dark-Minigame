@@ -18,18 +18,18 @@ class Game {
     this.gameContainer.style.display = "block";
     this.gameEndScreen.style.display = "none";
 
-    // TODO: Create the player and start the game loop.
+    // Create player and start the game loop.
   }
 
   gameLoop() {
-    // TODO: Call update() and stop the loop when the game ends.
+    // Call update() and stop the loop when the game ends.
   }
 
   update() {
-    // TODO: Move the player and police, then check game rules.
+    // Move the player and police, then check game rules.
   }
 
   endGame() {
-    // TODO: Stop play and show a result on the end screen.
+    // Stop play and show a result on the end screen.
   }
 }
