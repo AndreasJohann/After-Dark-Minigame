@@ -1,20 +1,35 @@
-class Player {
-  constructor(gameScreen, left, top, width, height) {
-    this.gameScreen = gameScreen;
-    this.left = left;
-    this.top = top;
-    this.width = width;
-    this.height = height;
-    this.directionX = 0;
-    this.directionY = 0;
-    this.element = null;
+class Game {
+  constructor() {
+    this.introScreen = document.getElementById("game-intro");
+    // #startScreen is the outer desk scene; it stays visible while monitor screens change.
+    this.gameContainer = document.getElementById("game-container");
+    this.gameScreen = document.getElementById("game-screen");
+    this.gameEndScreen = document.getElementById("game-end");
+    this.player = null;
+    this.police = null;
+    this.walls = [];
+    this.paintedCount = 0;
+    this.gameIsOver = false;
+    this.gameIntervalId = null;
   }
 
-  move() {
-    // TODO: Change position and keep the player inside the game screen.
+  start() {
+    this.introScreen.style.display = "none";
+    this.gameContainer.style.display = "block";
+    this.gameEndScreen.style.display = "none";
+
+    // Create player and start the game loop.
   }
 
-  updatePosition() {
-    // TODO: Show the new position on the player's DOM element.
+  gameLoop() {
+    // Call update() and stop the loop when the game ends.
+  }
+
+  update() {
+    // Move the player and police, then check game rules.
+  }
+
+  endGame() {
+    // Stop play and show a result on the end screen.
   }
 }
