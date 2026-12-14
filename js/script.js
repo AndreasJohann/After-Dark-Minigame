@@ -27,7 +27,7 @@ backButton.addEventListener("click", function () {
     clearInterval(game.gameIntervalId);
     game.gameContainer.style.display = "none";
     game.gameEndScreen.style.display = "none";
-    game.introScreen.style.display = "block";
+    game.introScreen.style.display = "flex";
     game = null;
   }
 });
