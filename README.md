@@ -1,6 +1,6 @@
 # After Dark
 
-A small browser game project for Ironhack Module 1.
+A small browser game project for Ironhack Course
 
 ## The idea
 
@@ -9,14 +9,12 @@ Paint all three walls to win. Getting caught ends the round.
 
 ## Current status
 
-This repository contains a learning scaffold, not a finished game. The HTML has
-the start, play and end screens. The Start game button opens the play screen.
-The player, patrol, painting, win/loss logic and restart are marked as TODOs.
+This repository contains a learning scaffold, not a finished game. 
 
 ## Controls planned for the game
 
 - Arrow keys: move.
-- E: paint when close to a wall.
+- S: paint when close to a wall.
 
 ## Files
 
@@ -31,12 +29,7 @@ The player, patrol, painting, win/loss logic and restart are marked as TODOs.
 | `images/` | Original or properly licensed game art. |
 
 ## Development order
-
-1. Make the player visible and movable inside the game screen.
-2. Make one wall paintable, then use the same behavior for all three.
-3. Add a visible patrol and an understandable way to get caught.
-4. Add win/loss screens and a working restart.
-5. Test a complete round, then develop the visual direction.
+see: https://trello.com/b/dDp3eXfS/mein-trello-board
 
 The race car lab is a learning reference for the screen structure, DOM elements,
 classes and game loop: https://github.com/AndreasJohann/lab-dom-race-car
