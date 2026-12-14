@@ -16,6 +16,26 @@ main {
   padding: 32px 16px;
 }
 
+/* #startScreen is the outer scene and remains visible on every monitor screen. */
+#startScreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Place the game name below the monitor, as in the wireframe. */
+#startScreen h1 {
+  order: 2;
+}
+
+#monitor-frame {
+  order: 1;
+  width: 100%;
+  padding: 20px;
+  border: 12px solid #11131c;
+  background-color: #11131c;
+}
+
 button {
   padding: 12px 24px;
 }
