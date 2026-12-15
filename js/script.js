@@ -52,6 +52,10 @@ if(!game || !game.player || game.gameIsOver) {
 }
 const speed = 4
 
+if (game && !game.gameIsOver && (event.key === "s" || event.key === "S")) {
+  isSpraying()
+}
+
 if (event.key === "ArrowLeft") {
   game.player.directionX = -speed
 }

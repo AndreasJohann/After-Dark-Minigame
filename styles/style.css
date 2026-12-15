@@ -123,11 +123,3 @@ button {
   background-color: #d7d2ca;
   color: #20232e;
 }
-
-/* Give the scene more space on narrow screens.
-@media (max-width: 700px) {
-  main {
-   padding: 12px 8px; 
-  }
-}
-*/

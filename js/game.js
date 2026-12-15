@@ -11,6 +11,7 @@ class Game {
     this.paintedCount = 0;
     this.gameIsOver = false;
     this.gameIntervalId = null;
+    this.isSpraying = false;
   }
 
   start() {
@@ -41,6 +42,20 @@ class Game {
       clearInterval(this.gameIntervalId);
       return;
     }
+
+    this.walls = [{
+      element: document.getElementById("wall-1"),
+      imageSource: "images/Graffiti left_ BANGME Kinder ziehen 1UP-Graffiti auf.png",
+      painted: false
+    }{
+      element: document.getElementById("wall-2"),
+      imageSource: "images/Graffiti middle_ Punk-Mona-Lisa im Neon-Graffiti-Mural.png",
+      painted: false
+    }{
+      element: document.getElementById("wall-3"),
+      imageSource: "images/Graffiti right_Bard Simpson Neon-Graffiti-Mural.png",
+      painted: false
+    }]
 
     this.update();
   }
