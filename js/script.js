@@ -3,6 +3,8 @@ let game;
 const startButton = document.getElementById("start-button");
 const restartButton = document.getElementById("restart-button");
 const backButton = document.getElementById("back-button");
+const backgroundMusic = document.getElementById("background-music");
+backgroundMusic.volume = 0.3;
 
 function startGame() {
   if (game) {
@@ -12,6 +14,11 @@ function startGame() {
 
   game = new Game();
   game.start();
+
+  // Start music in response to the Start or Try again click.
+  backgroundMusic.play().catch(function (error) {
+    console.log("Background music could not start:", error);
+  });
 }
 
 startButton.addEventListener("click", function () {
@@ -28,6 +35,8 @@ backButton.addEventListener("click", function () {
     game.gameContainer.style.display = "none";
     game.gameEndScreen.style.display = "none";
     game.introScreen.style.display = "flex";
+    backgroundMusic.pause();
+    backgroundMusic.currentTime = 0;
     game = null;
   }
 });
