@@ -19,7 +19,7 @@ class Player {
     }
 
   move() {
-    this.left += this.directionX; // 	Add horizonta / vertically movement to the current position. Positive moves right; negative moves left; zero means no horizontal/vertically movement. * Positive top moves down, because screen coordinates start at the top-left.
+    this.left += this.directionX; //  Add horizonta / vertically movement to the current position. Positive moves right; negative moves left; zero means no horizontal/vertically movement. * Positive top moves down, because screen coordinates start at the top-left.
     this.top += this.directionY;  
 
     if (this.left <= 10) { // Keep the player at least 10px from the left / Top  edge.
