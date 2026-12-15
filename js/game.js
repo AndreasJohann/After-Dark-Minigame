@@ -30,17 +30,17 @@ class Game {
       playerWidth,
       playerHeight
     );
-    
+
     this.gameIntervalId = setInterval(() => {
       this.gameLoop();
     }, 1000 / 60);
 
-  gameLoop() {
-    if (this.gameIsOver) {
-      clearInterval(this.gameIntervalId);
-      return;
-    }
-  }
+    gameLoop()
+      if (this.gameIsOver) {
+        clearInterval(this.gameIntervalId)
+        return
+      }
+
 
     this.update();
   }
