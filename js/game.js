@@ -1,10 +1,10 @@
 class Game {
   constructor() {
     this.introScreen = document.getElementById("game-intro");
-    // #startScreen is the outer desk scene; it stays visible while monitor screens change.
     this.gameContainer = document.getElementById("game-container");
     this.gameScreen = document.getElementById("game-screen");
     this.gameEndScreen = document.getElementById("game-end");
+
     this.player = null;
     this.police = null;
     this.walls = [];
@@ -18,18 +18,30 @@ class Game {
     this.gameContainer.style.display = "block";
     this.gameEndScreen.style.display = "none";
 
-    // Create player and start the game loop.
+    const playerWidth = 60;
+    const playerHeight = 90;
+
+    const startLeft = (this.gameScreen.offsetWidth - playerWidth) / 2;
+    const startTop = this.gameScreen.offsetHeight - playerHeight - 10;
+
+    this.player = new Player(
+      this.gameScreen,
+      startLeft,
+      startTop,
+      playerWidth,
+      playerHeight
+    );
   }
 
   gameLoop() {
-    // Call update() and stop the loop when the game ends.
+    // Movement comes later.
   }
 
   update() {
-    // Move the player and police, then check game rules.
+    // Game rules come later.
   }
 
   endGame() {
-    // Stop play and show a result on the end screen.
+    // Win and loss screens come later.
   }
 }
