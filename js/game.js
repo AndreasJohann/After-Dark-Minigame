@@ -6,12 +6,10 @@ class Game {
     this.gameEndScreen = document.getElementById("game-end");
     this.sprayMessage = document.getElementById("spray-message");
     this.paintedCountElement = document.getElementById("painted-count");
-    this.endTitle = document.getElementById("end-title");
-    this.endMessage = document.getElementById("end-message");
 
     this.player = null;
     this.police = null;
-    // Each wall keeps its own picture and painted state for this round.
+    // Keep these objects for the whole round, so painted state and identity persist.
     this.walls = [
       {
         element: document.getElementById("wall-1"),
@@ -44,7 +42,7 @@ class Game {
     this.sprayMessage.innerText = "Hold S near a wall";
     this.paintedCountElement.innerText = "0";
 
-    // The wall elements survive between rounds, so reset their artwork too.
+    // The wall elements stay in the page, so clear the old artwork for a new round.
     for (let i = 0; i < this.walls.length; i++) {
       const wall = this.walls[i];
       wall.element.innerText = "Wall " + (i + 1);
@@ -64,61 +62,23 @@ class Game {
       playerHeight
     );
 
-    const policeWidth = 42;
-    const policeHeight = 85;
-    this.police = new Police(
-      this.gameScreen,
-      2,
-      this.gameScreen.offsetHeight - policeHeight - 2,
-      policeWidth,
-      policeHeight
-    );
-
     this.gameIntervalId = setInterval(() => {
       this.gameLoop();
     }, 1000 / 60);
   }
 
-  // Stop the previous round before restarting or returning to the desk.
-  stop() {
-    clearInterval(this.gameIntervalId);
-    if (this.player) {
-      this.gameScreen.removeChild(this.player.element);
-      this.player = null;
-    }
-    if (this.police) {
-      this.gameScreen.removeChild(this.police.element);
-      this.police = null;
-    }
-  }
-
   gameLoop() {
     if (this.gameIsOver) {
+      clearInterval(this.gameIntervalId);
       return;
     }
+
     this.update();
   }
 
   update() {
     this.player.move();
-    this.police.move();
-
-    if (this.isCaught()) {
-      this.endGame(false);
-      return;
-    }
-
     this.updateSpraying();
-  }
-
-  isCaught() {
-    const playerRect = this.player.element.getBoundingClientRect();
-    const policeRect = this.police.element.getBoundingClientRect();
-
-    return playerRect.left < policeRect.right &&
-      playerRect.right > policeRect.left &&
-      playerRect.top < policeRect.bottom &&
-      playerRect.bottom > policeRect.top;
   }
 
   findNearbyWall() {
@@ -149,6 +109,11 @@ class Game {
   }
 
   updateSpraying() {
+    if (this.paintedCount === this.walls.length) {
+      this.sprayMessage.innerText = "All three walls painted!";
+      return;
+    }
+
     const nearbyWall = this.findNearbyWall();
 
     // Releasing S or leaving the wall's area resets this attempt.
@@ -159,13 +124,17 @@ class Game {
       return;
     }
 
+    // A different wall starts a new attempt.
     if (this.activeWall !== nearbyWall) {
       this.activeWall = nearbyWall;
       this.sprayFrames = 0;
     }
 
     // About 60 updates per second: 300 updates are roughly five seconds.
-    this.sprayFrames += 1;
+    if (this.sprayFrames < 300) {
+      this.sprayFrames += 1;
+    }
+
     const percent = Math.floor(this.sprayFrames / 300 * 100);
     this.sprayMessage.innerText =
       "Spraying " + this.activeWall.element.id + ": " + percent + "%";
@@ -180,22 +149,10 @@ class Game {
       this.activeWall = null;
       this.sprayFrames = 0;
       this.sprayMessage.innerText = "Wall painted!";
-
-      if (this.paintedCount === this.walls.length) {
-        this.endGame(true);
-      }
     }
   }
 
-  endGame(didWin) {
-    this.gameIsOver = true;
-    this.isSpraying = false;
-    clearInterval(this.gameIntervalId);
-    this.gameContainer.style.display = "none";
-    this.gameEndScreen.style.display = "block";
-    this.endTitle.innerText = didWin ? "You made it!" : "You got busted!";
-    this.endMessage.innerText = didWin
-      ? "All three walls are painted."
-      : "The cop caught you. Try again!";
+  endGame() {
+    // MS6: Show win or loss and stop the round.
   }
 }
