@@ -16,7 +16,7 @@ main {
   /* Fill the window, but grow taller when the game needs more room. */
   width: 100%;
   min-height: 100vh;
- /* padding: 24px 16px;
+  /* padding: 24px 16px; */
 
   /* Center the desk scene in the available space. */
   display: flex;
@@ -46,12 +46,6 @@ main {
 
 button {
   padding: 12px 24px;
-}
-
-/* Keep the intro and future end message inside the same monitor frame. */
-#game-intro,
-#game-end {
-  min-height: 55vh;
 }
 
 #game-intro {
@@ -122,4 +116,58 @@ button {
   border: 2px solid #20232e;
   background-color: #d7d2ca;
   color: #20232e;
+}
+
+/* Temporary cop until there is an illustrated sprite. */
+.police {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1c344f;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* A finished wall displays its artwork within the same wall rectangle. */
+.wall {
+  background-size: cover;
+  background-position: center;
+}
+
+/* Result text sits over the glass, with the recorder controls still visible. */
+.end-screen-content {
+  position: absolute;
+  left: 11%;
+  top: 8%;
+  width: 78%;
+  height: 51%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #10271c;
+  color: #c6ff9b;
+}
+
+.end-screen-content h2,
+.end-screen-content p {
+  margin: 4px;
+}
+
+.end-screen-content button {
+  padding: 6px 12px;
+  margin: 4px;
+}
+
+@media (max-width: 700px) {
+  .end-screen-content {
+    font-size: 12px;
+  }
+
+  .end-screen-content button {
+    font-size: 12px;
+    padding: 2px 6px;
+    margin: 2px;
+  }
 }
