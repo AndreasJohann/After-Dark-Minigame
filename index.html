@@ -24,13 +24,14 @@
 
         <!-- Screen 2: instructions, status and the play area. Hidden at first. -->
         <section id="game-container">
-          <div id="game-instructions">
-            <h2>How to play</h2>
-            <p>Use the arrow keys to move.</p>
-            <p>Stay near a wall and hold S to spray.</p>
-            <p>Paint all three walls. Don't get busted by the cop.</p>
-            <!-- TODO JS: Decide when to hide these instructions during play. -->
+          <div class="crt-stage">
+            <img class="crt-art" src="images/Gamescreen.png" alt="">
+        
+            <div id="game-screen">
+              <!-- The three walls and, later, the player appear here. -->
+            </div>
           </div>
+        </section>
 
           <div id="game-status">
             <p>Walls painted: <span id="painted-count">0</span> / 3</p>

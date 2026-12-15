@@ -34,13 +34,13 @@ class Game {
     this.gameIntervalId = setInterval(() => {
       this.gameLoop();
     }, 1000 / 60);
+  } // start() ends here
 
-    gameLoop()
-      if (this.gameIsOver) {
-        clearInterval(this.gameIntervalId)
-        return
-      }
-
+  gameLoop() {
+    if (this.gameIsOver) {
+      clearInterval(this.gameIntervalId);
+      return;
+    }
 
     this.update();
   }
