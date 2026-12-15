@@ -19,24 +19,24 @@ class Player {
     }
 
   move() {
-    this.left += this.directionX; //  Add horizonta / vertically movement to the current position. Positive moves right; negative moves left; zero means no horizontal/vertically movement. * Positive top moves down, because screen coordinates start at the top-left.
+    this.left += this.directionX; //  Add horizontal / vertically movement to the current position. Positive moves right; negative moves left; zero means no horizontal/vertically movement. * Positive top moves down, because screen coordinates start at the top-left.
     this.top += this.directionY;  
 
-    if (this.left <= 10) { // Keep the player at least 10px from the left / Top  edge.
-        this.left = 10;
+    if (this.left <= 2) { // Keep the player at least a bit from the left / Top  edge.
+        this.left = 2;
     }
-    if (this.top < 10) {
-        this.top = 10;
+    if (this.top < 2) {
+        this.top = 2;
     }
 
     // Calculate the furthest allowed left / top position. Subtract the player’s width so its right side stays inside the screen, then subtract the 10px gap.
-    if (this.left > this.gameScreen.offsetWidth - this.width - 10) {
-        this.left = this.gameScreen.offsetWidth - this.width - 10;
+    if (this.left > this.gameScreen.offsetWidth - this.width - 2) {
+        this.left = this.gameScreen.offsetWidth - this.width - 2;
     }
 
     // handles bottom side
-    if (this.top > this.gameScreen.offsetHeight - this.height - 10) {
-        this.top = this.gameScreen.offsetHeight - this.height - 10;
+    if (this.top > this.gameScreen.offsetHeight - this.height - 2) {
+        this.top = this.gameScreen.offsetHeight - this.height - 2;
     }
     this.updatePosition()
 }

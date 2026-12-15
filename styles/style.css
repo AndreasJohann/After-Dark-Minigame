@@ -16,7 +16,7 @@ main {
   /* Fill the window, but grow taller when the game needs more room. */
   width: 100%;
   min-height: 100vh;
-  padding: 24px 16px;
+ /* padding: 24px 16px;
 
   /* Center the desk scene in the available space. */
   display: flex;
@@ -80,6 +80,9 @@ button {
 /* The image provides the CRT shell; the game sits over its glass. */
 .crt-stage {
   position: relative;
+  width: 100%;
+  max-width: 133vh;
+  margin: auto;
 }
 
 .crt-art {
@@ -96,7 +99,7 @@ button {
   height: 51%;
 
   /* Cover the title printed on the image during gameplay. */
-  background-color: #071c14;
+  background-color: #565656;
   overflow: hidden;
 
   /* Place all three walls along the bottom of the same play area. */
@@ -121,9 +124,10 @@ button {
   color: #20232e;
 }
 
-/* Give the scene more space on narrow screens. */
+/* Give the scene more space on narrow screens.
 @media (max-width: 700px) {
   main {
-    padding: 12px 8px;
+   padding: 12px 8px; 
   }
 }
+*/

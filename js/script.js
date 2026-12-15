@@ -4,7 +4,7 @@ const startButton = document.getElementById("start-button");
 const restartButton = document.getElementById("restart-button");
 const backButton = document.getElementById("back-button");
 const backgroundMusic = document.getElementById("background-music");
-backgroundMusic.volume = 0.3;
+backgroundMusic.volume = 0.0;
 
 function startGame() {
   if (game) {

@@ -18,10 +18,10 @@ class Game {
     this.gameContainer.style.display = "block";
     this.gameEndScreen.style.display = "none";
 
-    const playerWidth = 60;
-    const playerHeight = 90;
+    const playerWidth = 66;
+    const playerHeight = 100;
     const startLeft = (this.gameScreen.offsetWidth - playerWidth) / 2;
-    const startTop = this.gameScreen.offsetHeight - playerHeight - 10;
+    const startTop = this.gameScreen.offsetHeight - playerHeight - 2;
 
     this.player = new Player(
       this.gameScreen,
@@ -34,7 +34,7 @@ class Game {
     this.gameIntervalId = setInterval(() => {
       this.gameLoop();
     }, 1000 / 60);
-  } // start() ends here
+  } 
 
   gameLoop() {
     if (this.gameIsOver) {
