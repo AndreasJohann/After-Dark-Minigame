@@ -91,21 +91,45 @@ button {
   border: 3px solid #ffffff;
   background-color: #51586d;
 
-  /* Spread three walls horizontally and keep them near the ground. */
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-around;
-  padding-bottom: 24px;
-}
-
-.wall {
-  width: 28%;
-  height: 150px;
-  padding: 20px;
-  border: 2px solid #20232e;
-  background-color: #d7d2ca;
-  color: #20232e;
-}
+  .crt-stage {
+    position: relative; /* Reference for the screen overlay. */
+  }
+  
+  .crt-art {
+    display: block;
+    width: 100%; /* Image scales with the available width. */
+  }
+  
+  #game-screen {
+    position: absolute; /* Place the game on top of the CRT image. */
+    left: 11%;
+    top: 8%;
+    width: 78%;
+    height: 51%;
+  
+    background-color: #071c14; /* Covers the title printed on the image. */
+    overflow: hidden;
+  
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 0 2% 2%;
+  }
+  
+  #game-status {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+  }
+  
+  .wall {
+    width: 28%;
+    height: 35%;
+    padding: 8px;
+    border: 2px solid #20232e;
+    background-color: #d7d2ca;
+    color: #20232e;
+  }
 
 /* Give the monitor more usable space on narrow screens.
    See: https://andreasjohann.github.io/coding-cheat-sheet/#css-day2-entry-25 */

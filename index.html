@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>After Dark</title>
   <link rel="stylesheet" href="styles/style.css">
 </head>
+
 <body>
   <main>
     <!-- CSS: Create the desk, rainy city window etc. // the background artwork. -->
@@ -18,41 +20,42 @@
         <!-- Screen 1: shown when the page loads. -->
         <section id="game-intro">
           <img class="start-art" src="images/Startscreen.png"
-               alt="After Dark: paint three walls before the police catch you.">
+            alt="After Dark: paint three walls before the police catch you.">
           <button id="start-button">Start game</button>
         </section>
 
-        <!-- Screen 2: instructions, status and the play area. Hidden at first. -->
+        <!-- Screen 2: the game appears inside the CRT display. -->
         <section id="game-container">
           <div class="crt-stage">
             <img class="crt-art" src="images/Gamescreen.png" alt="">
-        
+
             <div id="game-screen">
-              <!-- The three walls and, later, the player appear here. -->
+              <div id="game-status">
+                <p>Walls painted: <span id="painted-count">0</span> / 3</p>
+              </div>
+
+              <div class="wall" id="wall-1">Wall 1</div>
+              <div class="wall" id="wall-2">Wall 2</div>
+              <div class="wall" id="wall-3">Wall 3</div>
+              <!-- Player image is inserted here by Player.js. -->
             </div>
           </div>
         </section>
 
-          <div id="game-status">
-            <p>Walls painted: <span id="painted-count">0</span> / 3</p>
-              <!-- OPTIONAL later: <p id="game-message">Find a wall to paint.</p>
-                                   Display elapsed time and best times here. -->
-          </div>
-
-          <div id="game-screen">
-            <!-- CSS: Add the city skyline behind the three walls. -->
-            <!-- JS: Mark each wall as painted and show its finished artwork. -->
-            <div class="wall" id="wall-1">Wall 1</div>
-            <div class="wall" id="wall-2">Wall 2</div>
-            <div class="wall" id="wall-3">Wall 3</div>
-            <!-- JS: Create the player and cop as elements in this game screen. -->
-          </div>
+        <div id="game-screen">
+          <!-- CSS: Add the city skyline behind the three walls. -->
+          <!-- JS: Mark each wall as painted and show its finished artwork. -->
+          <div class="wall" id="wall-1">Wall 1</div>
+          <div class="wall" id="wall-2">Wall 2</div>
+          <div class="wall" id="wall-3">Wall 3</div>
+          <!-- JS: Create the player and cop as elements in this game screen. -->
+        </div>
         </section>
 
         <!-- Screen 3: use the same monitor as a fram for a win or a loss screen. Hidden at first. -->
         <section id="game-end">
           <!-- JS: Show a different title and message for success "Fuck the Police" or loss "You got busted". -->
-         <!-- <h2 id="end-title">Round over</h2>
+          <!-- <h2 id="end-title">Round over</h2>
           <p id="end-message">Your result will appear here.</p> -->
           <button id="restart-button">Try again</button>
           <button id="back-button">Back to Start</button>
@@ -71,4 +74,5 @@
   <script src="js/game.js"></script>
   <script src="js/script.js"></script>
 </body>
+
 </html>
