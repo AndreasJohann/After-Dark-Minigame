@@ -30,15 +30,23 @@ class Game {
       startTop,
       playerWidth,
       playerHeight
+
+      this.gameIntervalId = setInterval(() => {
+        this.gameLoop() 
+      }, 1000/60) 
     );
   }
 
   gameLoop() {
-    // Movement comes later.
+   if (this.gameIsOver) {
+    clearInterval(this.gameIntervalId);
+    return
+   }
+   this.update
   }
 
   update() {
-    // Game rules come later.
+    this.player.move()
   }
 
   endGame() {
