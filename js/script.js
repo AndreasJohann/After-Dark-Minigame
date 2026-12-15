@@ -65,6 +65,11 @@ if (event.key === "ArrowUp"){
 if (event.key === "ArrowDown"){
   game.player.directionY = speed
 }
+
+if (event.key === "s" || event.key === "S") {
+  game.isSpraying = true
+  console.log("Spraying:", game.isSpraying)
+}
 });
 
 // Without keyup, the last direction would remain set and she would keep walking after you release the key.
@@ -80,9 +85,4 @@ window.addEventListener("keyup", function (event) {
   if (event.key === "ArrowUp" || event.key === "ArrowDown") {
     game.player.directionY = 0;
   }
-
-if (event.key === "s" || event.key === "S") {
-  game.isSpraying = true
-  console.log("Spraying:", game.isSpraying)
-}
 });

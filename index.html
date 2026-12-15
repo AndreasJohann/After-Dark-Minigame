@@ -13,7 +13,6 @@
 
     <audio id="background-music" src="audio/after-dark.mp3" loop></audio>
 
-    <!-- CSS: Create the desk, rainy city window etc. // the background artwork. -->
     <div id="startScreen">
       <!-- CSS/JS later: Add a zoom from the desk into the monitor. -->
       <div id="monitor-frame">
@@ -33,12 +32,12 @@
             <div id="game-screen">
               <div id="game-status">
                 <p>Walls painted: <span id="painted-count">0</span> / 3</p>
+                <p id="spray-message">Hold S near a wall</p>
               </div>
 
               <div class="wall" id="wall-1">Wall 1</div>
               <div class="wall" id="wall-2">Wall 2</div>
               <div class="wall" id="wall-3">Wall 3</div>
-              <!-- Player.js adds the player to this same game screen. -->
             </div>
           </div>
         </section>
@@ -47,15 +46,14 @@
         <section id="game-end">
           <!-- JS: Show a different title and message for success "Fuck the Police" or loss "You got busted". -->
           <!-- <h2 id="end-title">Round over</h2>
-          <p id="end-message">Your result will appear here.</p> -->
+          <p id="end-message">Your result will appear here.</p>
           <button id="restart-button">Try again</button>
           <button id="back-button">Back to Start</button>
-          <p>Press R to restart.</p>
-          <!-- TODO JS: Connect both buttons and the R key. -->
+          <p>Press R to restart.</p> -->
         </section>
 
       </div>
-      <!-- OPTIONAL later: Add a sound button to the desk or monitor. -->
+      <!-- Add a sound button to the desk or monitor. -->
     </div>
   </main>
 

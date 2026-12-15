@@ -12,6 +12,9 @@ class Game {
     this.gameIsOver = false;
     this.gameIntervalId = null;
     this.isSpraying = false;
+    this.activeWall = null;
+    this.sprayFrames = 0;
+    this.sprayMessage = document.getElementById("spray-message");
   }
 
   start() {
@@ -35,7 +38,7 @@ class Game {
     this.gameIntervalId = setInterval(() => {
       this.gameLoop();
     }, 1000 / 60);
-  } 
+  }
 
   gameLoop() {
     if (this.gameIsOver) {
@@ -43,40 +46,57 @@ class Game {
       return;
     }
 
-    this.walls = [{
-      element: document.getElementById("wall-1"),
-      imageSource: "images/Graffiti left_ BANGME Kinder ziehen 1UP-Graffiti auf.png",
-      painted: false
-    },
-    {
-      element: document.getElementById("wall-2"),
-      imageSource: "images/Graffiti middle_ Punk-Mona-Lisa im Neon-Graffiti-Mural.png",
-      painted: false
-    },
-    {
-      element: document.getElementById("wall-3"),
-      imageSource: "images/Graffiti right_Bard Simpson Neon-Graffiti-Mural.png",
-      painted: false
-    }]
-
     this.update();
   }
 
-  update() {
-    this.player.move();
+  this.walls = [{
+  element: document.getElementById("wall-1"),
+  imageSource: "images/Graffiti left_ BANGME Kinder ziehen 1UP-Graffiti auf.png",
+  painted: false
+},
+{
+  element: document.getElementById("wall-2"),
+  imageSource: "images/Graffiti middle_ Punk-Mona-Lisa im Neon-Graffiti-Mural.png",
+  painted: false
+},
+{
+  element: document.getElementById("wall-3"),
+  imageSource: "images/Graffiti right_Bard Simpson Neon-Graffiti-Mural.png",
+  painted: false
+}]
+
+update() {
+  this.player.move()
+  this.updateSpraying()
+}
+
+findNearbyWall() {
+  const playerRect = this.player.element.getBoundingClientRect();
+
+  for (let i = 0; i < this.walls.length; i++) {
+    const wall = this.walls[i];
+
+    if (!wall.painted) {
+      const wallRect = wall.element.getBoundingClientRect();
+
+      const closeHorizontally =
+        playerRect.right >= wallRect.left - 20 &&
+        playerRect.left <= wallRect.right + 20;
+
+      const closeVertically =
+        playerRect.bottom >= wallRect.top - 20 &&
+        playerRect.top <= wallRect.bottom + 20;
+
+      if (closeHorizontally && closeVertically) {
+        return wall;
+      }
+    }
   }
 
-  findNearbyWall(){
-    const closeHorizontally =
-  playerRect.right >= wallRect.left - 20 &&
-  playerRect.left <= wallRect.right + 20;
+  return null;
+}
 
-const closeVertically =
-  playerRect.bottom >= wallRect.top - 20 &&
-  playerRect.top <= wallRect.bottom + 20;
-  }
-
-  endGame() {
-    // Win and loss screens come later.
-  }
+endGame() {
+  // Win and loss screens come later.
+}
 }
