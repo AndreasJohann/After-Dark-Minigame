@@ -4,23 +4,41 @@ class Game {
     this.gameContainer = document.getElementById("game-container");
     this.gameScreen = document.getElementById("game-screen");
     this.gameEndScreen = document.getElementById("game-end");
+    this.sprayMessage = document.getElementById("spray-message");
 
     this.player = null;
     this.police = null;
-    this.walls = [];
+    // Keep these objects for the whole round, so painted state and identity persist.
+    this.walls = [
+      {
+        element: document.getElementById("wall-1"),
+        imageSource: "images/Graffiti left_ BANGME Kinder ziehen 1UP-Graffiti auf.png",
+        painted: false
+      },
+      {
+        element: document.getElementById("wall-2"),
+        imageSource: "images/Graffiti middle_ Punk-Mona-Lisa im Neon-Graffiti-Mural.png",
+        painted: false
+      },
+      {
+        element: document.getElementById("wall-3"),
+        imageSource: "images/Graffiti right_Bard Simpson Neon-Graffiti-Mural.png",
+        painted: false
+      }
+    ];
     this.paintedCount = 0;
     this.gameIsOver = false;
     this.gameIntervalId = null;
     this.isSpraying = false;
     this.activeWall = null;
     this.sprayFrames = 0;
-    this.sprayMessage = document.getElementById("spray-message");
   }
 
   start() {
     this.introScreen.style.display = "none";
     this.gameContainer.style.display = "block";
     this.gameEndScreen.style.display = "none";
+    this.sprayMessage.innerText = "Hold S near a wall";
 
     const playerWidth = 66;
     const playerHeight = 100;
@@ -49,54 +67,71 @@ class Game {
     this.update();
   }
 
-  this.walls = [{
-  element: document.getElementById("wall-1"),
-  imageSource: "images/Graffiti left_ BANGME Kinder ziehen 1UP-Graffiti auf.png",
-  painted: false
-},
-{
-  element: document.getElementById("wall-2"),
-  imageSource: "images/Graffiti middle_ Punk-Mona-Lisa im Neon-Graffiti-Mural.png",
-  painted: false
-},
-{
-  element: document.getElementById("wall-3"),
-  imageSource: "images/Graffiti right_Bard Simpson Neon-Graffiti-Mural.png",
-  painted: false
-}]
+  update() {
+    this.player.move();
+    this.updateSpraying();
+  }
 
-update() {
-  this.player.move()
-  this.updateSpraying()
-}
+  findNearbyWall() {
+    // Both rectangles use window coordinates, even though the CRT scales.
+    const playerRect = this.player.element.getBoundingClientRect();
 
-findNearbyWall() {
-  const playerRect = this.player.element.getBoundingClientRect();
+    for (let i = 0; i < this.walls.length; i++) {
+      const wall = this.walls[i];
 
-  for (let i = 0; i < this.walls.length; i++) {
-    const wall = this.walls[i];
+      if (!wall.painted) {
+        const wallRect = wall.element.getBoundingClientRect();
 
-    if (!wall.painted) {
-      const wallRect = wall.element.getBoundingClientRect();
+        const closeHorizontally =
+          playerRect.right >= wallRect.left - 20 &&
+          playerRect.left <= wallRect.right + 20;
 
-      const closeHorizontally =
-        playerRect.right >= wallRect.left - 20 &&
-        playerRect.left <= wallRect.right + 20;
+        const closeVertically =
+          playerRect.bottom >= wallRect.top - 20 &&
+          playerRect.top <= wallRect.bottom + 20;
 
-      const closeVertically =
-        playerRect.bottom >= wallRect.top - 20 &&
-        playerRect.top <= wallRect.bottom + 20;
-
-      if (closeHorizontally && closeVertically) {
-        return wall;
+        if (closeHorizontally && closeVertically) {
+          return wall;
+        }
       }
+    }
+
+    return null;
+  }
+
+  updateSpraying() {
+    const nearbyWall = this.findNearbyWall();
+
+    // Releasing S or leaving the wall's area resets this attempt.
+    if (!this.isSpraying || nearbyWall === null) {
+      this.activeWall = null;
+      this.sprayFrames = 0;
+      this.sprayMessage.innerText = "Hold S near a wall";
+      return;
+    }
+
+    // A different wall starts a new attempt.
+    if (this.activeWall !== nearbyWall) {
+      this.activeWall = nearbyWall;
+      this.sprayFrames = 0;
+    }
+
+    // About 60 updates per second: 300 updates are roughly five seconds.
+    if (this.sprayFrames < 300) {
+      this.sprayFrames += 1;
+    }
+
+    const percent = Math.floor(this.sprayFrames / 300 * 100);
+    this.sprayMessage.innerText =
+      "Spraying " + this.activeWall.element.id + ": " + percent + "%";
+
+    if (this.sprayFrames === 300) {
+      this.sprayMessage.innerText = "Spray complete (test)";
+      // MS5: Show this wall's image, mark it painted, update the count.
     }
   }
 
-  return null;
-}
-
-endGame() {
-  // Win and loss screens come later.
-}
+  endGame() {
+    // MS6: Show win or loss and stop the round.
+  }
 }

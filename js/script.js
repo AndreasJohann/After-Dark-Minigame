@@ -67,8 +67,7 @@ if (event.key === "ArrowDown"){
 }
 
 if (event.key === "s" || event.key === "S") {
-  game.isSpraying = true
-  console.log("Spraying:", game.isSpraying)
+  game.isSpraying = true;
 }
 });
 
@@ -84,5 +83,9 @@ window.addEventListener("keyup", function (event) {
 
   if (event.key === "ArrowUp" || event.key === "ArrowDown") {
     game.player.directionY = 0;
+  }
+
+  if (event.key === "s" || event.key === "S") {
+    game.isSpraying = false;
   }
 });
