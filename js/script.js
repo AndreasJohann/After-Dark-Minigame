@@ -52,9 +52,6 @@ if(!game || !game.player || game.gameIsOver) {
 }
 const speed = 4
 
-if (game && !game.gameIsOver && (event.key === "s" || event.key === "S")) {
-  isSpraying()
-}
 
 if (event.key === "ArrowLeft") {
   game.player.directionX = -speed
@@ -83,4 +80,9 @@ window.addEventListener("keyup", function (event) {
   if (event.key === "ArrowUp" || event.key === "ArrowDown") {
     game.player.directionY = 0;
   }
+
+if (event.key === "s" || event.key === "S") {
+  game.isSpraying = true
+  console.log("Spraying:", game.isSpraying)
+}
 });

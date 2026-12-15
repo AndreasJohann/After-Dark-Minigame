@@ -47,11 +47,13 @@ class Game {
       element: document.getElementById("wall-1"),
       imageSource: "images/Graffiti left_ BANGME Kinder ziehen 1UP-Graffiti auf.png",
       painted: false
-    }{
+    },
+    {
       element: document.getElementById("wall-2"),
       imageSource: "images/Graffiti middle_ Punk-Mona-Lisa im Neon-Graffiti-Mural.png",
       painted: false
-    }{
+    },
+    {
       element: document.getElementById("wall-3"),
       imageSource: "images/Graffiti right_Bard Simpson Neon-Graffiti-Mural.png",
       painted: false
@@ -62,6 +64,16 @@ class Game {
 
   update() {
     this.player.move();
+  }
+
+  findNearbyWall(){
+    const closeHorizontally =
+  playerRect.right >= wallRect.left - 20 &&
+  playerRect.left <= wallRect.right + 20;
+
+const closeVertically =
+  playerRect.bottom >= wallRect.top - 20 &&
+  playerRect.top <= wallRect.bottom + 20;
   }
 
   endGame() {
