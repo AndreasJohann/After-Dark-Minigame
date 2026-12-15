@@ -20,7 +20,6 @@ class Game {
 
     const playerWidth = 60;
     const playerHeight = 90;
-
     const startLeft = (this.gameScreen.offsetWidth - playerWidth) / 2;
     const startTop = this.gameScreen.offsetHeight - playerHeight - 10;
 
@@ -30,23 +29,24 @@ class Game {
       startTop,
       playerWidth,
       playerHeight
-
-      this.gameIntervalId = setInterval(() => {
-        this.gameLoop() 
-      }, 1000/60) 
     );
-  }
+    
+    this.gameIntervalId = setInterval(() => {
+      this.gameLoop();
+    }, 1000 / 60);
 
   gameLoop() {
-   if (this.gameIsOver) {
-    clearInterval(this.gameIntervalId);
-    return
-   }
-   this.update
+    if (this.gameIsOver) {
+      clearInterval(this.gameIntervalId);
+      return;
+    }
+  }
+
+    this.update();
   }
 
   update() {
-    this.player.move()
+    this.player.move();
   }
 
   endGame() {
