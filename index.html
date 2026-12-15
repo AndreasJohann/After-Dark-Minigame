@@ -24,7 +24,7 @@
           <button id="start-button">Start game</button>
         </section>
 
-        <!-- Screen 2: the game appears inside the CRT display. -->
+        <!-- Screen 2: one play area overlays the CRT glass. -->
         <section id="game-container">
           <div class="crt-stage">
             <img class="crt-art" src="images/Gamescreen.png" alt="">
@@ -37,19 +37,9 @@
               <div class="wall" id="wall-1">Wall 1</div>
               <div class="wall" id="wall-2">Wall 2</div>
               <div class="wall" id="wall-3">Wall 3</div>
-              <!-- Player image is inserted here by Player.js. -->
+              <!-- Player.js adds the player to this same game screen. -->
             </div>
           </div>
-        </section>
-
-        <div id="game-screen">
-          <!-- CSS: Add the city skyline behind the three walls. -->
-          <!-- JS: Mark each wall as painted and show its finished artwork. -->
-          <div class="wall" id="wall-1">Wall 1</div>
-          <div class="wall" id="wall-2">Wall 2</div>
-          <div class="wall" id="wall-3">Wall 3</div>
-          <!-- JS: Create the player and cop as elements in this game screen. -->
-        </div>
         </section>
 
         <!-- Screen 3: use the same monitor as a fram for a win or a loss screen. Hidden at first. -->
