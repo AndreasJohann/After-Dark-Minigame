@@ -61,15 +61,33 @@ class Game {
       startLeft,
       startTop,
       playerWidth,
-      playerHeight)
+      playerHeight); 
 
+      const copWidth = 75;
+      const copHeight = 120;
+      const copLeft = 0 + copWidth + 2;
+      const copTop = this.gameScreen.offsetHeight - copHeight - 2;
+      
       this.police.push(new Police(
         this.gameScreen,
-        startLeft,
-        startTop,
-        playerWidth,
-        playerHeight
-    )),
+        copLeft,
+        copTop,
+        copWidth,
+        copHeight
+      ));
+
+      const copWidth = 75;
+      const copHeight = 120;
+      const copLeft = this.gameScreen.offsetWidth - copWidth - 2;
+      const copTop = 0 + copHeight + 2;
+      
+      this.police.push(new Police(
+        this.gameScreen,
+        copLeft,
+        copTop,
+        copWidth,
+        copHeight
+      ));
 
     // https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval
     this.gameIntervalId = setInterval(() => {

@@ -1,15 +1,15 @@
 class Police {
   constructor(gameScreen, left, top, width, height) {
     this.gameScreen = gameScreen;
-    this.left = Math.floor(Math.random() * 300 + 70);
+    this.left = left;
     this.top = top;
     this.width = width;
     this.height = height;
     this.directionX = 1;
     this.directionY = 0;
-    this.element = document.createElement("div");
+    this.element = document.createElement('img');
 
-    //this.element.src = "./images/redCar.png";
+    this.element.src = "./images/Cop.png";
     this.element.style.position = "absolute";
     this.element.style.width = `${this.width}px`;
     this.element.style.height = `${this.height}px`;
