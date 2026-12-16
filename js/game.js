@@ -104,21 +104,13 @@ class Game {
       cop.move();
 
       if (this.player.didCollide(cop)) {
-        console.log("Caught by cop", i + 1);
+        this.sprayMessage.innerText = "Caught by the Cops!";
         this.gameIsOver = true;
         return;
       }
     }
 
     this.updateSpraying();
-  }
-
-  update() {
-    this.player.move();
-    this.updateSpraying();
-    for (let i = 0; i < this.police.length; i++) {
-      this.police[i].move();
-    }
   }
 
   findNearbyWall() {

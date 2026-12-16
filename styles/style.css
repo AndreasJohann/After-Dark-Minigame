@@ -68,17 +68,19 @@ button {
 }
 
 /* JavaScript reveals these sections when their screen is needed. */
-#game-container,
-#game-end {
-  display: none;
+#game-container {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
 }
 
-/* The image provides the CRT shell; the game sits over its glass. */
 .crt-stage {
   position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   max-width: 133vh;
-  margin: none;
+  margin: 0;
 }
 
 .crt-art {
@@ -89,13 +91,14 @@ button {
 #game-screen {
   /* Percentages follow the CRT image as its width changes. */
   position: absolute;
-  left: 30%;
-  top: 8%;
-  width: 80%;
-  height: 50%;
+  left: 28.5%;
+  top: 6%;
+  width: 83%;
+  height: 54%;
+  border-radius: 40px;
 
   /* Cover the title printed on the image during gameplay. */
-  background-color: #565656;
+  background-color: #7c7c7c;
   overflow: hidden;
 
   /* Place all three walls along the bottom of the same play area. */
