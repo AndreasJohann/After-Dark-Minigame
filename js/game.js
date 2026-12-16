@@ -8,7 +8,7 @@ class Game {
     this.paintedCountElement = document.getElementById("painted-count");
 
     this.player = null;
-    this.police = null;
+    this.police = [];
     // Keep these objects for the whole round, so painted state and identity persist.
     this.walls = [
       {
@@ -62,11 +62,19 @@ class Game {
       startTop,
       playerWidth,
       playerHeight
-    );
 
+      this.police = new Police(
+        this.gameScreen,
+        startLeft,
+        startTop,
+        playerWidth,
+        playerHeight
+    ),
+
+    // https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval
     this.gameIntervalId = setInterval(() => {
       this.gameLoop();
-    }, 1000 / 60);
+    }, 1000 / 60)
   }
 
   gameLoop() {
@@ -84,7 +92,7 @@ class Game {
   }
 
   findNearbyWall() {
-    // Both rectangles use window coordinates, even though the CRT scales.
+    // Both rectangles use window coordinates with the method of https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect 
     const playerRectangle = this.player.element.getBoundingClientRect();
 
     for (let i = 0; i < this.walls.length; i++) {

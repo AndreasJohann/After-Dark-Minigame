@@ -3,7 +3,7 @@ let game;
 const startButton = document.getElementById("start-button");
 const restartButton = document.getElementById("restart-button");
 const backButton = document.getElementById("back-button");
-const backgroundMusic = document.getElementById("background-music");
+const backgroundMusic = document.getElementById("background-music"); //https://stackoverflow.com/questions/6529645/how-to-add-background-music-to-a-web-page
 backgroundMusic.volume = 0.3
 backgroundMusic.currentTime = 30;
 
