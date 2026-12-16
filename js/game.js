@@ -83,21 +83,21 @@ class Game {
 
   findNearbyWall() {
     // Both rectangles use window coordinates, even though the CRT scales.
-    const playerRect = this.player.element.getBoundingClientRect();
+    const playerRectangle = this.player.element.getPlayerRectangle();
 
     for (let i = 0; i < this.walls.length; i++) {
       const wall = this.walls[i];
 
       if (!wall.painted) {
-        const wallRect = wall.element.getBoundingClientRect();
+        const wallRect = wall.element.getPlayerRectangle();
 
         const closeHorizontally =
-          playerRect.right >= wallRect.left - 20 &&
-          playerRect.left <= wallRect.right + 20;
+          playerRectangle.right >= wallRect.left - 20 &&
+          playerRectangle.left <= wallRect.right + 20;
 
         const closeVertically =
-          playerRect.bottom >= wallRect.top - 20 &&
-          playerRect.top <= wallRect.bottom + 20;
+          playerRectangle.bottom >= wallRect.top - 20 &&
+          playerRectangle.top <= wallRect.bottom + 20;
 
         if (closeHorizontally && closeVertically) {
           return wall;
@@ -120,7 +120,7 @@ class Game {
     if (!this.isSpraying || nearbyWall === null) {
       this.activeWall = null;
       this.sprayFrames = 0;
-      this.sprayMessage.innerText = "Hold S near a wall";
+      this.sprayMessage.innerText = "Spraying stopped";
       return;
     }
 
