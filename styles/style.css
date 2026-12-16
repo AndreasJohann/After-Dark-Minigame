@@ -99,10 +99,6 @@ button {
   width: 100%; /* statt 140% */
 }
 
-#game-end {
-  display: none;
-}
-
 #game-screen {
   /* Percentages follow the CRT image as its width changes. */
   position: absolute;
@@ -130,6 +126,27 @@ button {
   width: 60%;
   height: 54%;
   overflow: hidden;
+  background-color: #08100b;
+}
+
+#end-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.end-buttons {
+  position: absolute;
+  left: 8%;
+  bottom: 10%;
+  display: flex;
+  gap: 12px;
+}
+
+.end-buttons button {
+  font-size: 22px;
+  padding: 8px 12px;
 }
 
 #game-status {

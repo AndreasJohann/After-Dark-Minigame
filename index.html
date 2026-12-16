@@ -29,28 +29,30 @@
           <div class="crt-stage">
             <img class="crt-art" src="images/Gamescreen.png" alt="">
 
-            <div id="game-screen">
-              <div id="game-status">
-                <p>Walls painted: <span id="painted-count">0</span> / 3</p>
-                <p id="spray-message">Hold S near a wall</p>
+            <section id="game-container">
+              <div class="crt-stage">
+                <img class="crt-art" src="images/Gamescreen.png" alt="">
+            
+                <div id="game-screen">
+                  <div id="game-status">
+                    <p>Walls painted: <span id="painted-count">0</span> / 3</p>
+                    <p id="spray-message">Hold S near a wall</p>
+                  </div>
+            
+                  <div class="wall" id="wall-1">Wall 1</div>
+                  <div class="wall" id="wall-2">Wall 2</div>
+                  <div class="wall" id="wall-3">Wall 3</div>
+                </div>
+            
+                <section id="game-end">
+                  <img id="end-art" src="images/losescreen-artwork.png" alt="You got busted">
+                  <div class="end-buttons">
+                    <button id="restart-button">Try again</button>
+                    <button id="back-button">Main menu</button>
+                  </div>
+                </section>
               </div>
-
-              <!-- Screen 3: use the same monitor as a fram for a win or a loss screen. Hidden at first. -->
-              <section id="game-end">
-                <!-- JS: Show a different title and message for success "Fuck the Police" or loss "You got busted". -->
-                <img id="end-art" src="images/losescreen-artwork.png" alt="You got busted">
-                <div class="end-buttons">
-                  <button id="restart-button">Try again</button>
-                  <button id="back-button">Back to Start</button>
-                  <!-- <p>Press R to restart.</p> -->
-              </section>
-
-              <div class="wall" id="wall-1">Wall 1</div>
-              <div class="wall" id="wall-2">Wall 2</div>
-              <div class="wall" id="wall-3">Wall 3</div>
-            </div>
-          </div>
-        </section>
+            </section>
 
       </div>
       <!-- Initiate sound button to the desk or monitor. -->
