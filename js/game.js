@@ -61,15 +61,15 @@ class Game {
       startLeft,
       startTop,
       playerWidth,
-      playerHeight
+      playerHeight)
 
-      this.police = new Police(
+      this.police.push(new Police(
         this.gameScreen,
         startLeft,
         startTop,
         playerWidth,
         playerHeight
-    ),
+    )),
 
     // https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval
     this.gameIntervalId = setInterval(() => {
@@ -140,16 +140,15 @@ class Game {
       this.sprayFrames = 0;
     }
 
-    // About 60 updates per second: 200 updates are roughly five seconds.
-    if (this.sprayFrames < 200) {
+    if (this.sprayFrames < 180) {
       this.sprayFrames += 1;
     }
 
-    const percent = Math.floor(this.sprayFrames / 200 * 100);
+    const percent = Math.floor(this.sprayFrames / 180 * 100);
     this.sprayMessage.innerText =
       "Spraying " + this.activeWall.element.id + ": " + percent + "%";
 
-    if (this.sprayFrames === 200) {
+    if (this.sprayFrames === 180) {
       const wall = this.activeWall;
       wall.painted = true;
       wall.element.innerText = "";

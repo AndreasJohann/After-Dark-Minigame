@@ -2,11 +2,12 @@ class Police {
   constructor(gameScreen, left, top, width, height) {
     this.gameScreen = gameScreen;
     this.left = Math.floor(Math.random() * 300 + 70);
-    this.top = 0;
-    this.width = 33;
-    this.height = 50;
+    this.top = top;
+    this.width = width;
+    this.height = height;
     this.directionX = 1;
-    this.element = document.createElement();
+    this.directionY = 0;
+    this.element = document.createElement("div");
 
     //this.element.src = "./images/redCar.png";
     this.element.style.position = "absolute";
@@ -25,6 +26,8 @@ class Police {
 
   move() {
     // Update the Cops position on the screen
+    this.left = this.directionX
+    this.top = this.directionY
     this.updatePosition();
   }
 }
