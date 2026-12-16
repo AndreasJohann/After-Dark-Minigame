@@ -45,4 +45,14 @@ updatePosition() {
     this.element.style.left = `${this.left}px`
     this.element.style.top = `${this.top}px`
 }
+
+didCollide(cop) {
+  const playerRect = this.element.getBoundingClientRect();
+  const copRect = cop.element.getBoundingClientRect();
+
+  return playerRect.left < copRect.right &&
+    playerRect.right > copRect.left &&
+    playerRect.top < copRect.bottom &&
+    playerRect.bottom > copRect.top;
+}
 }

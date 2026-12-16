@@ -39,7 +39,7 @@ class Game {
     this.introScreen.style.display = "none";
     this.gameContainer.style.display = "block";
     this.gameEndScreen.style.display = "none";
-    this.sprayMessage.innerText = "Hold S near a wall";
+    //this.sprayMessage.innerText = "Hold S near a wall";
     this.paintedCountElement.innerText = "0";
 
     // The wall elements stay in the page, so clear the old artwork for a new round.
@@ -61,25 +61,25 @@ class Game {
       startLeft,
       startTop,
       playerWidth,
-      playerHeight); 
+      playerHeight);
 
-      const copWidth = 66;
-      const copHeight = 100;
-      
-      const rightEdge = this.gameScreen.offsetWidth - copWidth - 2;
-      const bottomEdge = this.gameScreen.offsetHeight - copHeight - 2;
-      
-      this.police.push(new Police(
-        this.gameScreen, 2, bottomEdge, copWidth, copHeight
-      ));
-      
-      this.police.push(new Police(
-        this.gameScreen, rightEdge, bottomEdge / 2, copWidth, copHeight
-      ));
-      
-      this.police.push(new Police(
-        this.gameScreen, rightEdge / 2, 2, copWidth, copHeight
-      ));
+    const copWidth = 66;
+    const copHeight = 100;
+
+    const rightEdge = this.gameScreen.offsetWidth - copWidth - 2;
+    const bottomEdge = this.gameScreen.offsetHeight - copHeight - 2;
+
+    this.police.push(new Police(
+      this.gameScreen, 2, bottomEdge, copWidth, copHeight
+    ));
+
+    this.police.push(new Police(
+      this.gameScreen, rightEdge, bottomEdge / 2, copWidth, copHeight
+    ));
+
+    this.police.push(new Police(
+      this.gameScreen, rightEdge / 2, 2, copWidth, copHeight
+    ));
 
     // https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval
     this.gameIntervalId = setInterval(() => {
@@ -98,8 +98,27 @@ class Game {
 
   update() {
     this.player.move();
+
+    for (let i = 0; i < this.police.length; i++) {
+      const cop = this.police[i];
+      cop.move();
+
+      if (this.player.didCollide(cop)) {
+        console.log("Caught by cop", i + 1);
+        this.gameIsOver = true;
+        return;
+      }
+    }
+
     this.updateSpraying();
-    this.police.move();
+  }
+
+  update() {
+    this.player.move();
+    this.updateSpraying();
+    for (let i = 0; i < this.police.length; i++) {
+      this.police[i].move();
+    }
   }
 
   findNearbyWall() {
@@ -141,7 +160,7 @@ class Game {
     if (!this.isSpraying || nearbyWall === null) {
       this.activeWall = null;
       this.sprayFrames = 0;
-      this.sprayMessage.innerText = "Spraying stopped";
+     // this.sprayMessage.innerText = "Spray all three walls!";
       return;
     }
 
@@ -168,7 +187,7 @@ class Game {
       this.paintedCountElement.innerText = this.paintedCount;
       this.activeWall = null;
       this.sprayFrames = 0;
-      this.sprayMessage.innerText = "Wall painted!";
+      //this.sprayMessage.innerText = "Wall painted!";
     }
   }
 

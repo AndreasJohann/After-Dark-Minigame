@@ -75,24 +75,24 @@ button {
 
 /* The image provides the CRT shell; the game sits over its glass. */
 .crt-stage {
-  position: relative;
+  position: absolute;
   width: 100%;
   max-width: 133vh;
-  margin: auto;
+  margin: none;
 }
 
 .crt-art {
   display: block;
-  width: 100%;
+  width: 140%;
 }
 
 #game-screen {
   /* Percentages follow the CRT image as its width changes. */
   position: absolute;
-  left: 11%;
+  left: 30%;
   top: 8%;
-  width: 78%;
-  height: 51%;
+  width: 80%;
+  height: 50%;
 
   /* Cover the title printed on the image during gameplay. */
   background-color: #565656;
