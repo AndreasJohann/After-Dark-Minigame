@@ -4,11 +4,16 @@
   box-sizing: border-box;
 }
 
+@font-face {
+  font-family: "DonGraffiti";
+  src: url("../fonts/DonGraffiti.otf") format("opentype");
+}
+
 body {
   margin: 0;
   background-color: #20232e;
   color: #ffffff;
-  font-family: Arial, sans-serif;
+  font-family: "DonGraffiti", sans-serif;
   text-align: center;
 }
 
