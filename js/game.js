@@ -6,6 +6,7 @@ class Game {
     this.gameEndScreen = document.getElementById("game-end");
     this.sprayMessage = document.getElementById("spray-message");
     this.paintedCountElement = document.getElementById("painted-count");
+    this.endArt = document.getElementById("end-art");
 
     this.player = null;
     this.police = [];
@@ -105,7 +106,7 @@ class Game {
 
       if (this.player.didCollide(cop)) {
         this.sprayMessage.innerText = "Caught by the Cops!";
-        this.gameIsOver = true;
+        this.endGame(false);
         return;
       }
     }
@@ -152,7 +153,7 @@ class Game {
     if (!this.isSpraying || nearbyWall === null) {
       this.activeWall = null;
       this.sprayFrames = 0;
-     // this.sprayMessage.innerText = "Spray all three walls!";
+      // this.sprayMessage.innerText = "Spray all three walls!";
       return;
     }
 
@@ -176,6 +177,10 @@ class Game {
       wall.element.innerText = "";
       wall.element.style.backgroundImage = 'url("' + wall.imageSource + '")';
       this.paintedCount += 1;
+      if (this.paintedCount === this.walls.length) {
+        this.endGame(true);
+        return;
+      }
       this.paintedCountElement.innerText = this.paintedCount;
       this.activeWall = null;
       this.sprayFrames = 0;
@@ -183,7 +188,19 @@ class Game {
     }
   }
 
-  endGame() {
-    // MS6: Show win or loss and stop the round.
+  endGame(didWin) {
+    this.gameIsOver = true;
+    clearInterval(this.gameIntervalId);
+
+    if (didWin) {
+      this.endArt.src = "images/winscreen-artwork.png";
+      this.endArt.alt = "You won";
+    } else {
+      this.endArt.src = "images/losescreen-artwork.png";
+      this.endArt.alt = "You got busted";
+    }
+
+    this.gameScreen.style.display = "none";
+    this.gameEndScreen.style.display = "block";
   }
 }

@@ -16,21 +16,22 @@ class Police {
     this.element.style.left = `${this.left}px`;
     this.element.style.top = `${this.top}px`;
     this.gameScreen.appendChild(this.element);
+    this.element.className = "cop";
   }
 
   move() {
     // Manchmal eine neue Richtung wählen
     if (Math.random() < 0.01) {
       if (Math.random() < 0.5) {
-        this.directionX = -2;
+        this.directionX = -1;
       } else {
-        this.directionX = 2;
+        this.directionX = 1;
       }
 
       if (Math.random() < 0.5) {
-        this.directionY = -2;
+        this.directionY = -1;
       } else {
-        this.directionY = 2;
+        this.directionY = 1;
       }
     }
     this.left += this.directionX;

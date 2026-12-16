@@ -119,6 +119,10 @@ button {
   padding: 0 2% 2%;
 }
 
+.cop {
+  outline: 2px dashed rgb(92, 8, 8);
+}
+
 #game-end {
   position: absolute;
   left: 20%;
