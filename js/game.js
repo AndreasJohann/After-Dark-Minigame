@@ -39,8 +39,9 @@ class Game {
   start() {
     this.introScreen.style.display = "none";
     this.gameContainer.style.display = "block";
+    this.gameScreen.style.display = "flex";
     this.gameEndScreen.style.display = "none";
-    //this.sprayMessage.innerText = "Hold S near a wall";
+    this.sprayMessage.innerText = "Hold S near a wall";
     this.paintedCountElement.innerText = "0";
 
     // The wall elements stay in the page, so clear the old artwork for a new round.
@@ -185,6 +186,18 @@ class Game {
       this.activeWall = null;
       this.sprayFrames = 0;
       //this.sprayMessage.innerText = "Wall painted!";
+    }
+  }
+
+  stop() {
+    clearInterval(this.gameIntervalId);
+
+    if (this.player) {
+      this.player.element.remove();
+    }
+
+    for (let i = 0; i < this.police.length; i++) {
+      this.police[i].element.remove();
     }
   }
 
