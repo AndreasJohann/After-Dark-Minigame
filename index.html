@@ -24,35 +24,31 @@
           <button id="start-button">Start game</button>
         </section>
 
-        <!-- Screen 2: one play area overlays the CRT glass. -->
+        <!-- Screen 2: gameplay and result share the same CRT frame. -->
         <section id="game-container">
           <div class="crt-stage">
             <img class="crt-art" src="images/Gamescreen.png" alt="">
 
-            <section id="game-container">
-              <div class="crt-stage">
-                <img class="crt-art" src="images/Gamescreen.png" alt="">
-            
-                <div id="game-screen">
-                  <div id="game-status">
-                    <p>Walls painted: <span id="painted-count">0</span> / 3</p>
-                    <p id="spray-message">Hold S near a wall</p>
-                  </div>
-            
-                  <div class="wall" id="wall-1">Wall 1</div>
-                  <div class="wall" id="wall-2">Wall 2</div>
-                  <div class="wall" id="wall-3">Wall 3</div>
-                </div>
-            
-                <section id="game-end">
-                  <img id="end-art" src="images/losescreen-artwork.png" alt="You got busted">
-                  <div class="end-buttons">
-                    <button id="restart-button">Try again</button>
-                    <button id="back-button">Main menu</button>
-                  </div>
-                </section>
+            <div id="game-screen">
+              <div id="game-status">
+                <p>Walls painted: <span id="painted-count">0</span> / 3</p>
+                <p id="spray-message">Hold S near a wall</p>
+              </div>
+
+              <div class="wall" id="wall-1">Wall 1</div>
+              <div class="wall" id="wall-2">Wall 2</div>
+              <div class="wall" id="wall-3">Wall 3</div>
+            </div>
+
+            <section id="game-end">
+              <img id="end-art" src="images/losescreen-artwork.png" alt="You got busted">
+              <div class="end-buttons">
+                <button id="restart-button">Try again</button>
+                <button id="back-button">Main menu</button>
               </div>
             </section>
+          </div>
+        </section>
 
       </div>
       <!-- Initiate sound button to the desk or monitor. -->
