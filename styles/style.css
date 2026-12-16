@@ -45,7 +45,9 @@ main {
 }*/
 
 button {
-  padding: 12px 24px;
+  padding: 6px 12px;
+  font-family: "DonGraffiti", sans-serif;
+  font-size: 48px;
 }
 
 #game-intro {
@@ -121,10 +123,21 @@ button {
   padding: 0 2% 2%;
 }
 
+#game-end {
+  position: absolute;
+  left: 20%;
+  top: 6%;
+  width: 60%;
+  height: 54%;
+  overflow: hidden;
+}
+
 #game-status {
   position: absolute;
   top: 8px;
   left: 12px;
+  font-size: 36px;
+  color: #20232e;
 }
 
 .wall {
@@ -132,7 +145,7 @@ button {
   height: 35%;
   padding: 8px;
   border: 2px solid #20232e;
-  background-color: #d7d2ca;
+  background-color: #ffffff;
   color: #20232e;
   background-image: url("../images/brick-texture.png");
   background-repeat: repeat;

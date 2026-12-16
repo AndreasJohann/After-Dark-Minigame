@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>After Dark</title> 
+  <title>After Dark</title>
   <link rel="stylesheet" href="styles/style.css">
 </head>
 
@@ -35,21 +35,21 @@
                 <p id="spray-message">Hold S near a wall</p>
               </div>
 
+              <!-- Screen 3: use the same monitor as a fram for a win or a loss screen. Hidden at first. -->
+              <section id="game-end">
+                <!-- JS: Show a different title and message for success "Fuck the Police" or loss "You got busted". -->
+                <img id="end-art" src="images/losescreen-artwork.png" alt="You got busted">
+                <div class="end-buttons">
+                  <button id="restart-button">Try again</button>
+                  <button id="back-button">Back to Start</button>
+                  <!-- <p>Press R to restart.</p> -->
+              </section>
+
               <div class="wall" id="wall-1">Wall 1</div>
               <div class="wall" id="wall-2">Wall 2</div>
               <div class="wall" id="wall-3">Wall 3</div>
             </div>
           </div>
-        </section>
-
-        <!-- Screen 3: use the same monitor as a fram for a win or a loss screen. Hidden at first. -->
-        <section id="game-end">
-          <!-- JS: Show a different title and message for success "Fuck the Police" or loss "You got busted". -->
-          <h2 id="end-title">Round over</h2>
-          <p id="end-message">Your result will appear here.</p>
-          <button id="restart-button">Try again</button>
-          <button id="back-button">Back to Start</button>
-         <!-- <p>Press R to restart.</p> -->
         </section>
 
       </div>
