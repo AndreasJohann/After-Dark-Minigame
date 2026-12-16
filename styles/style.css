@@ -27,6 +27,7 @@ main {
 /* The desk scene stays visible while the monitor content changes. */
 #startScreen {
   width: 100%;
+  height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -37,12 +38,6 @@ main {
 #startScreen h1 {
   order: 2;
 }*/
-
-#monitor-frame {
- /* order: 1; */
-  width: 100%;
-  max-width: 1600px;
-}
 
 button {
   padding: 12px 24px;
@@ -63,11 +58,23 @@ button {
   position: absolute;
   left: 29%;
   top: 71.5%;
-  width: 172px;
-  height: 47px;
+  width: 219px;
+  height: 59px;
+  color: #20232e;
 }
 
 /* JavaScript reveals these sections when their screen is needed. */
+#monitor-frame {
+  width: 100%;
+  /* max-width: 1600px; entfernen */
+}
+
+/* Beim Laden nur den Startscreen zeigen */
+#game-container,
+#game-end {
+  display: none;
+}
+
 #game-container {
   position: relative;
   height: 100vh;
@@ -75,25 +82,26 @@ button {
 }
 
 .crt-stage {
-  position: absolute;
-  top: 0;
-  left: 0;
+  position: relative; /* statt absolute */
   width: 100%;
-  max-width: 133vh;
-  margin: 0;
+  /* max-width: 133vh; entfernen */
 }
 
 .crt-art {
   display: block;
-  width: 140%;
+  width: 100%; /* statt 140% */
+}
+
+#game-end {
+  display: none;
 }
 
 #game-screen {
   /* Percentages follow the CRT image as its width changes. */
   position: absolute;
-  left: 28.5%;
+  left: 20%;
   top: 6%;
-  width: 83%;
+  width: 60%;
   height: 54%;
   border-radius: 40px;
 

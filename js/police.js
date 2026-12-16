@@ -19,35 +19,20 @@ class Police {
   }
 
   move() {
-    //this.left += this.directionX;
-
-    this.left = Math.random() * (this.gameScreen.offsetWidth - this.width-20);
-    this.top = Math.random() * (this.gameScreen.offsetHeight - this.height-20);
+    this.left += this.directionX;
+    this.top += this.directionY
   
     const leftEdge = 10;
     const topEdge = 10;
     const rightEdge = this.gameScreen.offsetWidth - this.width - 10;
     const buttomEdge = this.gameScreen.offsetWidth - this.width - 10;
   
-    if (this.left >= rightEdge) {
-      this.left = rightEdge;
-      this.directionX = -this.directionX;
-    }
-  
-    if (this.left <= leftEdge) {
-      this.left = leftEdge;
+    if (this.left >= rightEdge || this.left <= leftEdge) {
       this.directionX = -this.directionX;
     }
 
-    if (this.top >= buttomEdge) {
-      this.top = buttomEdge;
-      this.directionY = -this.directionY;
-    }
-  
-    if (this.top <= topEdge) {
-      this.top = topEdge;
-      this.directionY = -this.directionY;
-    }
+    this.left = Math.max(leftEdge, Math.min(this.left, rightEdge))
+    this.top = Math.max(topEdge, Math.min(this.top, buttomEdge))
   
     this.updatePosition();
   }
