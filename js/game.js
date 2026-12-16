@@ -46,7 +46,9 @@ class Game {
     for (let i = 0; i < this.walls.length; i++) {
       const wall = this.walls[i];
       wall.element.innerText = "Wall " + (i + 1);
-      wall.element.style.backgroundImage = "none";
+      wall.element.style.backgroundImage = "";
+      wall.element.style.backgroundSize = "";
+      wall.element.style.backgroundRepeat = "";
     }
 
     const playerWidth = 66;
@@ -83,13 +85,13 @@ class Game {
 
   findNearbyWall() {
     // Both rectangles use window coordinates, even though the CRT scales.
-    const playerRectangle = this.player.element.getPlayerRectangle();
+    const playerRectangle = this.player.element.getBoundingClientRect();
 
     for (let i = 0; i < this.walls.length; i++) {
       const wall = this.walls[i];
 
       if (!wall.painted) {
-        const wallRect = wall.element.getPlayerRectangle();
+        const wallRect = wall.element.getBoundingClientRect();
 
         const closeHorizontally =
           playerRectangle.right >= wallRect.left - 20 &&
@@ -130,16 +132,16 @@ class Game {
       this.sprayFrames = 0;
     }
 
-    // About 60 updates per second: 300 updates are roughly five seconds.
-    if (this.sprayFrames < 300) {
+    // About 60 updates per second: 200 updates are roughly five seconds.
+    if (this.sprayFrames < 200) {
       this.sprayFrames += 1;
     }
 
-    const percent = Math.floor(this.sprayFrames / 300 * 100);
+    const percent = Math.floor(this.sprayFrames / 200 * 100);
     this.sprayMessage.innerText =
       "Spraying " + this.activeWall.element.id + ": " + percent + "%";
 
-    if (this.sprayFrames === 300) {
+    if (this.sprayFrames === 200) {
       const wall = this.activeWall;
       wall.painted = true;
       wall.element.innerText = "";
