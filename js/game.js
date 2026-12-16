@@ -51,8 +51,8 @@ class Game {
       wall.element.style.backgroundRepeat = "";
     }
 
-    const playerWidth = 66;
-    const playerHeight = 100;
+    const playerWidth = 75;
+    const playerHeight = 120;
     const startLeft = (this.gameScreen.offsetWidth - playerWidth) / 2;
     const startTop = this.gameScreen.offsetHeight - playerHeight - 2;
 
@@ -63,30 +63,22 @@ class Game {
       playerWidth,
       playerHeight); 
 
-      const copWidth = 75;
-      const copHeight = 120;
-      const copLeft = 0 + copWidth + 2;
-      const copTop = this.gameScreen.offsetHeight - copHeight - 2;
+      const copWidth = 66;
+      const copHeight = 100;
+      
+      const rightEdge = this.gameScreen.offsetWidth - copWidth - 2;
+      const bottomEdge = this.gameScreen.offsetHeight - copHeight - 2;
       
       this.police.push(new Police(
-        this.gameScreen,
-        copLeft,
-        copTop,
-        copWidth,
-        copHeight
+        this.gameScreen, 2, bottomEdge, copWidth, copHeight
       ));
-
-      const copWidth = 75;
-      const copHeight = 120;
-      const copLeft = this.gameScreen.offsetWidth - copWidth - 2;
-      const copTop = 0 + copHeight + 2;
       
       this.police.push(new Police(
-        this.gameScreen,
-        copLeft,
-        copTop,
-        copWidth,
-        copHeight
+        this.gameScreen, rightEdge, bottomEdge / 2, copWidth, copHeight
+      ));
+      
+      this.police.push(new Police(
+        this.gameScreen, rightEdge / 2, 2, copWidth, copHeight
       ));
 
     // https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval
@@ -107,6 +99,7 @@ class Game {
   update() {
     this.player.move();
     this.updateSpraying();
+    this.police.move();
   }
 
   findNearbyWall() {
