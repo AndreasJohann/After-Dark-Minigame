@@ -54,7 +54,6 @@ class Game {
     this.isPaused = false;
     this.wantedStars = 0;
     this.hitCooldown = 0;
-    this.canBeCaught = true;
     this.bustedTimeoutId = null;
   }
 
@@ -144,14 +143,9 @@ class Game {
       }
     }
 
-    // The player must leave the cops and wait two seconds before another hit.
-    if (!touchingCop && this.hitCooldown === 0) {
-      this.canBeCaught = true;
-    }
-
-    if (touchingCop && this.canBeCaught) {
+    // Wait until the cooldown ends before another hit.
+    if (touchingCop && this.hitCooldown === 0) {
       this.wantedStars += 1;
-      this.canBeCaught = false;
       this.hitCooldown = 120;
       this.updateWantedImage();
 
