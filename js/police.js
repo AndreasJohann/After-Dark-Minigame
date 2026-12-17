@@ -5,8 +5,8 @@ class Police {
     this.top = top;
     this.width = width;
     this.height = height;
-    this.directionX = 1;
-    this.directionY = 1;
+    this.directionX = 1.5;
+    this.directionY = 1.5;
     this.element = document.createElement('img');
 
     this.element.src = "./images/Cop.png";

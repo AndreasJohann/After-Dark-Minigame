@@ -7,6 +7,7 @@ class Game {
     this.sprayMessage = document.getElementById("spray-message");
     this.paintedCountElement = document.getElementById("painted-count");
     this.endArt = document.getElementById("end-art");
+    this.pauseScreen = document.getElementById("pause-screen");
 
     this.player = null;
     this.police = [];
@@ -34,6 +35,7 @@ class Game {
     this.isSpraying = false;
     this.activeWall = null;
     this.sprayFrames = 0;
+    this.isPaused = false;
   }
 
   start() {
@@ -41,6 +43,7 @@ class Game {
     this.gameContainer.style.display = "block";
     this.gameScreen.style.display = "flex";
     this.gameEndScreen.style.display = "none";
+    this.pauseScreen.style.display = "none";
     this.sprayMessage.innerText = "Hold S near a wall";
     this.paintedCountElement.innerText = "0";
 
@@ -92,6 +95,10 @@ class Game {
   gameLoop() {
     if (this.gameIsOver) {
       clearInterval(this.gameIntervalId);
+      return;
+    }
+
+    if (this.isPaused) {
       return;
     }
 
