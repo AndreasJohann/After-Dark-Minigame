@@ -266,6 +266,19 @@ button {
     text-align: right;
   }
 
+  #status-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  #wanted-image {
+    display: block;
+    width: clamp(90px, 12vw, 190px);
+    height: auto;
+  }
+
 .wall {
   width: 28%;
   height: 35%;

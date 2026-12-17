@@ -6,6 +6,7 @@ class Game {
     this.gameEndScreen = document.getElementById("game-end");
     this.sprayMessage = document.getElementById("spray-message");
     this.paintedCountElement = document.getElementById("painted-count");
+    this.wantedImage = document.getElementById("wanted-image");
     this.endArt = document.getElementById("end-art");
     this.pauseScreen = document.getElementById("pause-screen");
 
@@ -51,6 +52,10 @@ class Game {
     this.activeWall = null;
     this.sprayFrames = 0;
     this.isPaused = false;
+    this.wantedStars = 0;
+    this.hitCooldown = 0;
+    this.canBeCaught = true;
+    this.bustedTimeoutId = null;
   }
 
   start() {
@@ -61,6 +66,7 @@ class Game {
     this.pauseScreen.style.display = "none";
     this.sprayMessage.innerText = "Hold S near a wall";
     this.paintedCountElement.innerText = "0";
+    this.updateWantedImage();
 
     // The wall elements stay in the page, so clear the old artwork for a new round.
     for (let i = 0; i < this.walls.length; i++) {
@@ -123,18 +129,51 @@ class Game {
   update() {
     this.player.move();
 
+    if (this.hitCooldown > 0) {
+      this.hitCooldown -= 1;
+    }
+
+    let touchingCop = false;
+
     for (let i = 0; i < this.police.length; i++) {
       const cop = this.police[i];
       cop.move();
 
       if (this.player.didCollide(cop)) {
-        this.sprayMessage.innerText = "Caught by the Cops!";
-        this.endGame(false);
-        return;
+        touchingCop = true;
       }
     }
 
+    // The player must leave the cops and wait two seconds before another hit.
+    if (!touchingCop && this.hitCooldown === 0) {
+      this.canBeCaught = true;
+    }
+
+    if (touchingCop && this.canBeCaught) {
+      this.wantedStars += 1;
+      this.canBeCaught = false;
+      this.hitCooldown = 120;
+      this.updateWantedImage();
+
+      if (this.wantedStars === 3) {
+        this.gameIsOver = true;
+        this.sprayMessage.innerText = "Busted!";
+        // Let the player see the third star before showing the loss screen.
+        this.bustedTimeoutId = setTimeout(() => {
+          this.endGame(false);
+        }, 800);
+        return;
+      }
+
+      this.sprayMessage.innerText = "Police spotted you!";
+    }
+
     this.updateSpraying();
+  }
+
+  updateWantedImage() {
+    this.wantedImage.src = "images/wanted-" + this.wantedStars + ".png";
+    this.wantedImage.alt = "Wanted level: " + this.wantedStars + " of 3 stars";
   }
 
   findNearbyWall() {
@@ -166,7 +205,7 @@ class Game {
 
   updateSpraying() {
     if (this.paintedCount === this.walls.length) {
-      this.sprayMessage.innerText = "All three walls painted!";
+      this.sprayMessage.innerText = "All six walls painted!";
       return;
     }
 
@@ -213,6 +252,7 @@ class Game {
 
   stop() {
     clearInterval(this.gameIntervalId);
+    clearTimeout(this.bustedTimeoutId);
 
     if (this.player) {
       this.player.element.remove();
