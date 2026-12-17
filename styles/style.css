@@ -146,9 +146,11 @@ button {
 
   /* Place all three walls along the bottom of the same play area. */
   display: flex;
-  flex-wrap: wrap
+  flex-wrap: wrap;
   align-items: flex-end;
+  align-content: flex-end;
   justify-content: space-around;
+  row-gap: 4%;
   padding: 0 2% 2%;
 }
 
@@ -243,13 +245,26 @@ button {
   outline-offset: 6px;
 }
 
-#game-status {
-  position: absolute;
-  top: 8px;
-  left: 12px;
-  font-size: clamp(12px, 1.5vw, 30px);
-  color: #20232e;
-}
+  #game-status {
+    position: absolute;
+    top: 8px;
+    left: 3%;
+    right: 3%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: clamp(12px, 1.5vw, 30px);
+    color: #20232e;
+  }
+  
+  #game-status p {
+    margin: 0;
+    white-space: nowrap;
+  }
+  
+  #spray-message {
+    text-align: right;
+  }
 
 .wall {
   width: 28%;
