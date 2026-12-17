@@ -45,9 +45,9 @@ main {
 }*/
 
 button {
-  padding: 6px 12px;
+  padding: 0px 6px;
   font-family: "DonGraffiti", sans-serif;
-  font-size: 48px;
+  font-size: 24px;
 }
 
 #game-intro {
@@ -63,11 +63,43 @@ button {
 
 #start-button {
   position: absolute;
-  left: 29%;
-  top: 71.5%;
-  width: 219px;
-  height: 59px;
+  left: 42%;
+  top: 51%;
+  width: 160px;
+  height: 32px;
   color: #20232e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+
+  background-color: #e5dfc6;
+  color: #17251c;
+  border: 0;
+  font-size: 30px;
+  cursor: pointer;
+  transform: rotate(-2deg);
+}
+
+#start-button::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #a4ff79;
+  pointer-events: none;
+}
+
+#start-button:hover::after {
+  top: 2px;
+  left: 2px;
+}
+
+#start-button:focus {
+  outline: 2px solid #a4ff79;
+  outline-offset: 6px;
 }
 
 /* JavaScript reveals these sections when their screen is needed. */
@@ -142,15 +174,53 @@ button {
 
 .end-buttons {
   position: absolute;
-  left: 8%;
-  bottom: 10%;
+  left: 13%;
+  top: 61%;
+  width: 33%;
+  height: 10%;
   display: flex;
-  gap: 12px;
+  gap: 8%;
 }
 
 .end-buttons button {
-  font-size: 22px;
-  padding: 8px 12px;
+  width: 46%;
+  height: 100%;
+  padding: 0 6px;
+  position: relative;
+
+  background-color: #e5dfc6;
+  color: #17251c;
+  border: 0;
+  font-size: clamp(12px, 1.5vw, 30px);
+  white-space: nowrap;
+  cursor: pointer;
+  transform: rotate(-2deg);
+}
+
+/*https://getcssscan.com/css-buttons-examples*/
+.end-buttons button::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #a4ff79;
+  pointer-events: none;
+}
+
+.end-buttons #back-button::after {
+  border-color: #ff6b45;
+}
+
+.end-buttons button:hover::after {
+  top: 2px;
+  left: 2px;
+}
+
+.end-buttons button:focus {
+  outline: 2px solid #a4ff79;
+  outline-offset: 6px;
 }
 
 #game-status {
