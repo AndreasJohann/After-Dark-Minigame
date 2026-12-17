@@ -56,6 +56,9 @@ window.addEventListener("keydown", function (event) {
   if (event.key === "ArrowLeft" || event.key === "ArrowRight" ||
     event.key === "ArrowUp" || event.key === "ArrowDown") {
     event.preventDefault();
+    if (game.isPaused) {
+      return;
+    }
   }
   if (event.key === "ArrowLeft") {
     game.player.directionX = -speed;
@@ -72,25 +75,19 @@ window.addEventListener("keydown", function (event) {
   if (event.key === "s" || event.key === "S") {
     game.isSpraying = true;
   }
-  if (game && game.player && !game.gameIsOver &&
-    (event.key === "p" || event.key === "P")) {
-  game.isPaused = !game.isPaused;
-  if (game.isPaused) {
-    game.pauseScreen.style.display = "block";
-  } else {
-    game.pauseScreen.style.display = "none";
-  }
-  return;
-}
 });
 
 window.addEventListener("keyup", function (event) {
   if (game && game.player && !game.gameIsOver &&
     (event.key === "p" || event.key === "P")) {
     game.isPaused = !game.isPaused;
+    if (game.isPaused) {
+      game.pauseScreen.style.display = "block";
+    } else {
+      game.pauseScreen.style.display = "none";
+    }
     return;
   }
-
   if (!game || !game.player || game.gameIsOver) {
     return;
   }
