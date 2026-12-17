@@ -146,6 +146,7 @@ button {
 
   /* Place all three walls along the bottom of the same play area. */
   display: flex;
+  flex-wrap: wrap
   align-items: flex-end;
   justify-content: space-around;
   padding: 0 2% 2%;

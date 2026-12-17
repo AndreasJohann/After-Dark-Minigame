@@ -27,6 +27,21 @@ class Game {
         element: document.getElementById("wall-3"),
         imageSource: "images/Graffiti right_Bard Simpson Neon-Graffiti-Mural.png",
         painted: false
+      },
+      {
+        element: document.getElementById("wall-4"),
+        imageSource: "images/Neon-Nachtfuchs über Berlins Skyline.png",
+        painted: false
+      },
+      {
+        element: document.getElementById("wall-5"),
+        imageSource: "images/Punk Neon Graffiti.png",
+        painted: false
+      },
+      {
+        element: document.getElementById("wall-6"),
+        imageSource: "images/Grungiges Neon-1UP-Graffiti-Mural.png",
+        painted: false
       }
     ];
     this.paintedCount = 0;
