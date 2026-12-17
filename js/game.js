@@ -36,7 +36,7 @@ class Game {
       },
       {
         element: document.getElementById("wall-5"),
-        imageSource: "images/Punk Neon Graffiti.png",
+        imageSource: "images/Neon-Wildstyle auf Berliner Beton.png",
         painted: false
       },
       {
