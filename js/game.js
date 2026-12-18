@@ -12,7 +12,6 @@ class Game {
 
     this.player = null;
     this.police = [];
-    // Keep these objects for the whole round, so painted state and identity persist.
     this.walls = [
       {
         element: document.getElementById("wall-1"),
@@ -69,10 +68,7 @@ class Game {
     // The wall elements stay in the page, so clear the old artwork for a new round.
     for (let i = 0; i < this.walls.length; i++) {
       const wall = this.walls[i];
-      wall.element.innerText = "Wall " + (i + 1);
       wall.element.style.backgroundImage = "";
-      wall.element.style.backgroundSize = "";
-      wall.element.style.backgroundRepeat = "";
     }
 
     const playerWidth = 75;
@@ -90,19 +86,19 @@ class Game {
     const copWidth = 66;
     const copHeight = 100;
 
-    const rightEdge = this.gameScreen.offsetWidth - copWidth - 2;
-    const bottomEdge = this.gameScreen.offsetHeight - copHeight - 2;
+    const rightEdge = this.gameScreen.offsetWidth - copWidth - 10;
+    const bottomEdge = this.gameScreen.offsetHeight - copHeight - 10;
 
     this.police.push(new Police(
-      this.gameScreen, 2, bottomEdge, copWidth, copHeight
+      this.gameScreen, 10, bottomEdge, copWidth, copHeight
     ));
 
     this.police.push(new Police(
-      this.gameScreen, rightEdge, bottomEdge / 2, copWidth, copHeight
+      this.gameScreen, rightEdge, bottomEdge / 10, copWidth, copHeight
     ));
 
     this.police.push(new Police(
-      this.gameScreen, rightEdge / 2, 2, copWidth, copHeight
+      this.gameScreen, rightEdge / 10, 10, copWidth, copHeight
     ));
 
     // https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval
@@ -172,15 +168,15 @@ class Game {
       const wall = this.walls[i];
 
       if (!wall.painted) {
-        const wallRect = wall.element.getBoundingClientRect();
+        const wallRectangle = wall.element.getBoundingClientRect();
 
         const closeHorizontally =
-          playerRectangle.right >= wallRect.left - 20 &&
-          playerRectangle.left <= wallRect.right + 20;
+          playerRectangle.right >= wallRectangle.left - 20 &&
+          playerRectangle.left <= wallRectangle.right + 20;
 
         const closeVertically =
-          playerRectangle.bottom >= wallRect.top - 20 &&
-          playerRectangle.top <= wallRect.bottom + 20;
+          playerRectangle.bottom >= wallRectangle.top - 20 &&
+          playerRectangle.top <= wallRectangle.bottom + 20;
 
         if (closeHorizontally && closeVertically) {
           return wall;

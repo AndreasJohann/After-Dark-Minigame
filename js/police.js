@@ -20,7 +20,6 @@ class Police {
   }
 
   move() {
-    // Manchmal eine neue Richtung wählen
     if (Math.random() < 0.01) {
       if (Math.random() < 0.5) {
         this.directionX = -2;
