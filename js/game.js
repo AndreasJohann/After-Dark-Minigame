@@ -121,6 +121,7 @@ class Game {
   }
 
   update() {
+    this.player.isSpraying = this.isSpraying && this.findNearbyWall() !== null;
     this.player.move();
 
     if (this.hitCooldown > 0) {

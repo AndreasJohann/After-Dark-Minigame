@@ -11,8 +11,12 @@ class Player {
     this.animationFrame = -1;
     this.animationTicks = 0;
     this.isRunning = false;
+    this.isSpraying = false;
+    this.showingSpray = false;
     this.runImage = new Image();
     this.runImage.src = "./images/player-run-atlas.webp";
+    this.sprayImage = new Image();
+    this.sprayImage.src = "./images/player-spray.webp";
     this.element = document.createElement('div') // The sprite is drawn as a background in this box.
 
     this.element.setAttribute("role", "img");
@@ -60,17 +64,35 @@ updatePosition() {
 }
 
 updateAnimation(isMoving) {
+  if (this.isSpraying) {
+    if (!this.showingSpray) {
+      this.element.style.backgroundImage = 'url("./images/player-spray.webp")';
+      this.element.style.backgroundSize = "100% 100%";
+      this.element.style.backgroundPosition = "center";
+      this.element.style.filter = "";
+    }
+    this.showingSpray = true;
+    this.isRunning = false;
+    this.animationFrame = -1;
+    this.animationTicks = 0;
+    return;
+  }
+
   if (!isMoving) {
-    if (this.isRunning) {
+    if (this.isRunning || this.showingSpray) {
       this.element.style.backgroundImage = 'url("./images/Player.png")';
       this.element.style.backgroundSize = "100% 100%";
       this.element.style.backgroundPosition = "center";
+      this.element.style.filter = "";
       this.isRunning = false;
       this.animationFrame = -1;
       this.animationTicks = 0;
     }
+    this.showingSpray = false;
     return;
   }
+
+  this.showingSpray = false;
 
   if (this.directionX < 0 && this.facing !== "left") {
     this.facing = "left";
@@ -112,6 +134,7 @@ updateAnimation(isMoving) {
   this.element.style.backgroundSize = "400% 400%";
   this.element.style.backgroundPosition =
     `${column * 100 / 3}% ${row * 100 / 3}%`;
+  this.element.style.filter = "brightness(0.55)";
 }
 
 didCollide(cop) {
