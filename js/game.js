@@ -147,6 +147,8 @@ class Game {
       if (this.wantedStars === 3) {
         this.gameIsOver = true;
         this.sprayMessage.innerText = "Busted!";
+        this.endGame(false);
+        return;
       }
 
       this.sprayMessage.innerText = "Police spotted you!";
@@ -250,7 +252,7 @@ class Game {
 
     if (didWin) {
       this.endArt.src = "images/winscreen-artwork.png";
-      this.endArt.alt = "You won";
+      this.endArt.alt = "You are a champ, brother";
     } else {
       this.endArt.src = "images/losescreen-artwork.png";
       this.endArt.alt = "You got busted";

@@ -21,7 +21,6 @@ main {
   /* Fill the window, but grow taller when the game needs more room. */
   width: 100%;
   min-height: 100vh;
-  /* padding: 24px 16px; */
 
   /* Center the desk scene in the available space. */
   display: flex;
@@ -37,12 +36,6 @@ main {
   flex-direction: column;
   align-items: center;
 }
-
-/* Flex order moves the title visually below the monitor; HTML order stays the same.
-   Read: https://andreasjohann.github.io/coding-cheat-sheet/#css-day2-entry-19 
-#startScreen h1 {
-  order: 2;
-}*/
 
 button {
   padding: 0px 6px;
@@ -61,6 +54,7 @@ button {
   width: 100%;
 }
 
+/*https://getcssscan.com/css-buttons-examples*/
 #start-button {
   position: absolute;
   left: 47%;
@@ -77,7 +71,6 @@ button {
   color: #17251c;
   border: 0;
   font-size: clamp(12px, 1.5vw, 30px);
-  cursor: pointer;
   transform: rotate(-2deg);
 }
 
@@ -105,7 +98,6 @@ button {
 /* JavaScript reveals these sections when their screen is needed. */
 #monitor-frame {
   width: 100%;
-  /* max-width: 1600px; entfernen */
 }
 
 /* Beim Laden nur den Startscreen zeigen */
@@ -121,14 +113,13 @@ button {
 }
 
 .crt-stage {
-  position: relative; /* statt absolute */
+  position: relative; 
   width: 100%;
-  /* max-width: 133vh; entfernen */
 }
 
 .crt-art {
   display: block;
-  width: 100%; /* statt 140% */
+  width: 100%; 
 }
 
 #game-screen {
@@ -196,6 +187,7 @@ button {
   object-fit: contain;
 }
 
+/*https://getcssscan.com/css-buttons-examples*/
 .end-buttons {
   position: absolute;
   left: 13%;
@@ -217,11 +209,9 @@ button {
   border: 0;
   font-size: clamp(12px, 1.5vw, 30px);
   white-space: nowrap;
-  cursor: pointer;
   transform: rotate(-2deg);
 }
 
-/*https://getcssscan.com/css-buttons-examples*/
 .end-buttons button::after {
   content: "";
   position: absolute;
