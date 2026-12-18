@@ -1,6 +1,7 @@
 # After Dark
 
 After Dark is a Minigame I created all by myself during the Fullstack Development course of Ironhack. It is essentially a brwoser game, set inside a melncholic graffiti szene, player inside a CRT monitor. 
+
 🎮 **[Play After Dark](https://andreasjohann.github.io/After-Dark-Minigame/)**
 
 ## The idea
