@@ -5,8 +5,8 @@ class Police {
     this.top = top;
     this.width = width;
     this.height = height;
-    this.directionX = 1;
-    this.directionY = 1;
+    this.directionX = 2;
+    this.directionY = 2;
     this.element = document.createElement('img');
 
     this.element.src = "./images/Cop.png";
@@ -23,15 +23,15 @@ class Police {
     // Manchmal eine neue Richtung wählen
     if (Math.random() < 0.01) {
       if (Math.random() < 0.5) {
-        this.directionX = -1;
+        this.directionX = -2;
       } else {
-        this.directionX = 1;
+        this.directionX = 2;
       }
 
       if (Math.random() < 0.5) {
-        this.directionY = -1;
+        this.directionY = -2;
       } else {
-        this.directionY = 1;
+        this.directionY = 2;
       }
     }
     this.left += this.directionX;

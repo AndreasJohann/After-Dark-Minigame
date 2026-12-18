@@ -50,7 +50,7 @@ window.addEventListener("keydown", function (event) {
     return;
   }
 
-  const speed = 4;
+  const speed = 5;
 
   // Keep arrow keys in the game instead of scrolling the page.
   if (event.key === "ArrowLeft" || event.key === "ArrowRight" ||

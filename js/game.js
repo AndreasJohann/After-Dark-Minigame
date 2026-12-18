@@ -54,7 +54,6 @@ class Game {
     this.isPaused = false;
     this.wantedStars = 0;
     this.hitCooldown = 0;
-    this.bustedTimeoutId = null;
   }
 
   start() {
@@ -152,11 +151,6 @@ class Game {
       if (this.wantedStars === 3) {
         this.gameIsOver = true;
         this.sprayMessage.innerText = "Busted!";
-        // Let the player see the third star before showing the loss screen.
-        this.bustedTimeoutId = setTimeout(() => {
-          this.endGame(false);
-        }, 800);
-        return;
       }
 
       this.sprayMessage.innerText = "Police spotted you!";
@@ -209,7 +203,6 @@ class Game {
     if (!this.isSpraying || nearbyWall === null) {
       this.activeWall = null;
       this.sprayFrames = 0;
-      // this.sprayMessage.innerText = "Spray all three walls!";
       return;
     }
 
@@ -240,13 +233,11 @@ class Game {
       this.paintedCountElement.innerText = this.paintedCount;
       this.activeWall = null;
       this.sprayFrames = 0;
-      //this.sprayMessage.innerText = "Wall painted!";
     }
   }
 
   stop() {
     clearInterval(this.gameIntervalId);
-    clearTimeout(this.bustedTimeoutId);
 
     if (this.player) {
       this.player.element.remove();
