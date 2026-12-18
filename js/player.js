@@ -12,7 +12,7 @@ class Player {
     this.animationTicks = 0;
     this.isRunning = false;
     this.runImage = new Image();
-    this.runImage.src = "./images/player-run-atlas.png";
+    this.runImage.src = "./images/player-run-atlas.webp";
     this.element = document.createElement('div') // The sprite is drawn as a background in this box.
 
     this.element.setAttribute("role", "img");
@@ -108,7 +108,7 @@ updateAnimation(isMoving) {
     row += 2;
   }
 
-  this.element.style.backgroundImage = 'url("./images/player-run-atlas.png")';
+  this.element.style.backgroundImage = 'url("./images/player-run-atlas.webp")';
   this.element.style.backgroundSize = "400% 400%";
   this.element.style.backgroundPosition =
     `${column * 100 / 3}% ${row * 100 / 3}%`;
