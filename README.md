@@ -11,9 +11,13 @@ The objective of the game is to spray all six walls. For this you have to move c
 ## Controls 
 
 | **Control = Action** |
+
 | Arrow keys = Move |
+
 | S = Spray graffiti |
+
 | P = Pause or resume |
+
 | R = Restart after the game ends |
 
 ## Files
@@ -31,4 +35,5 @@ The game uses HTML, CSS, and vanilla JavaScript, with no external libraries or s
 I wanted the game to feel like an interactive piece of the monitor artwork. The screen, messages, characters, and buttons are HTML elements placed over the CRT image. Building it helped me practise CSS positioning, responsive sizing, JavaScript classes, arrays, the game loop, collision checks, and DOM updates.
 The offset button outline was adapted from [CSS Scan’s button examples](https://getcssscan.com/css-buttons-examples). 
 The [Ironhack DOM race car lab](https://github.com/AndreasJohann/lab-dom-race-car) was a reference for the game structure.
+
 Created by me, for you to enjoy <3
