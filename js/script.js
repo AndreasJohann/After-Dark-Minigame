@@ -32,7 +32,7 @@ backButton.addEventListener("click", function () {
   if (game) {
     game.stop();
     game.gameContainer.style.display = "none";
-    game.gameEndScreen.style.display = "none";
+    game.gameEndScreen.style.display = "none"; 
     game.introScreen.style.display = "block";
     backgroundMusic.pause();
     backgroundMusic.currentTime = 0;

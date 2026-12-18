@@ -146,7 +146,6 @@ class Game {
 
       if (this.wantedStars === 3) {
         this.gameIsOver = true;
-        this.sprayMessage.innerText = "Busted!";
         this.endGame(false);
         return;
       }
